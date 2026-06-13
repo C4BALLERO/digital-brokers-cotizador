@@ -216,8 +216,8 @@ function showResults() {
 }
 
 export function init() {
-  // Fecha (el span está dentro del div .fecha junto al icono)
-  document.getElementById('fechaDisplay').querySelector('span').textContent = formatDate();
+  // El id fechaDisplay apunta directamente al <span> en el navbar
+  document.getElementById('fechaDisplay').textContent = formatDate();
 
   // Cargar datos (cache → demo)
   const cached = loadQuoterData();
