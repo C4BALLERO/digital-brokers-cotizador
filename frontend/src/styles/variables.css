@@ -1,0 +1,11 @@
+:root {
+  --azul-profundo: #0A255C;
+  --amarillo-vibrante: #FDC800;
+  --blanco-puro: #FFFFFF;
+  --gris-suave: #f4f7fc;
+  --borde-claro: #dce5f2;
+  --radio-card: 24px;
+  --radio-btn: 48px;
+  --sombra-card: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --font-size-tabla: 0.85rem;
+}

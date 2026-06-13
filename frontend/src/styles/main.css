@@ -1,0 +1,408 @@
+@import './variables.css';
+@import './dark-mode.css';
+@import './export.css';
+
+/* ── Reset ──────────────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+}
+
+/* ── Base ───────────────────────────────────────────────────────────────────── */
+body {
+  background: #eef2f7;
+  padding: 28px 20px;
+  transition: background 0.3s, color 0.3s;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.hidden { display: none !important; }
+
+/* ── Card ───────────────────────────────────────────────────────────────────── */
+.card {
+  border-radius: var(--radio-card);
+  box-shadow: var(--sombra-card);
+  padding: 32px 36px;
+  margin-bottom: 28px;
+  border: 1px solid var(--borde-claro);
+  background: var(--blanco-puro);
+  transition: all 0.3s;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────────── */
+.header,
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--amarillo-vibrante);
+  padding-bottom: 20px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.brand h1,
+.brand h2 {
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--azul-profundo);
+}
+
+.fecha {
+  padding: 10px 24px;
+  border-radius: 60px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: #e9eff4;
+}
+
+/* ── Formulario ─────────────────────────────────────────────────────────────── */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-group label {
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.input-group input,
+.input-group select {
+  padding: 12px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 16px;
+  font-size: 0.9rem;
+}
+
+.flex-btns {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+/* ── Botones principales ─────────────────────────────────────────────────────── */
+.btn-cotizar,
+.btn-excel {
+  border: none;
+  padding: 12px 24px;
+  font-weight: 700;
+  border-radius: var(--radio-btn);
+  cursor: pointer;
+  transition: background 0.2s;
+  background: var(--azul-profundo);
+  color: white;
+}
+
+.btn-cotizar:hover,
+.btn-excel:hover { background: #061838; }
+
+/* ── Resumen del cliente ─────────────────────────────────────────────────────── */
+.resumen-cliente {
+  background: #f8fafd;
+  border: 1px solid var(--borde-claro);
+  border-radius: 20px;
+  padding: 24px 28px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 48px;
+}
+
+.resumen-item { display: flex; flex-direction: column; gap: 4px; min-width: 140px; }
+.resumen-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; opacity: 0.75; }
+.resumen-value { font-size: 0.9rem; font-weight: 600; color: var(--azul-profundo); }
+
+/* ── Tabla comparativa ──────────────────────────────────────────────────────── */
+.tabla-wrapper {
+  overflow-x: auto;
+  border-radius: 20px;
+  border: 1px solid var(--borde-claro);
+  margin-top: 10px;
+  background: inherit;
+}
+
+.tabla-wrapper table {
+  width: 100%;
+  font-size: var(--font-size-tabla);
+  min-width: 800px;
+  border-collapse: collapse;
+  border: 1px solid var(--borde-claro);
+}
+
+.tabla-wrapper th {
+  padding: 14px 8px;
+  text-align: center;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  font-weight: 600;
+  background: var(--azul-profundo);
+  color: white;
+}
+
+.tabla-wrapper td {
+  padding: 10px 8px;
+  text-align: center;
+  vertical-align: middle;
+  border: 1px solid #d0d8e8;
+}
+
+.tabla-wrapper tr:hover td { background: rgba(0, 0, 0, 0.02); }
+
+.section-title {
+  font-weight: 800;
+  text-align: left;
+  padding-left: 12px;
+  background: #eef3ff;
+  color: var(--azul-profundo);
+}
+
+.check-yes { font-weight: 700; font-size: 1rem; }
+
+.prima-value {
+  font-weight: 800;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 20px;
+  padding: 4px 10px;
+  display: inline-block;
+}
+
+/* ── Selector de producto dentro de tabla ───────────────────────────────────── */
+.producto-select {
+  border-radius: 40px;
+  padding: 5px 8px;
+  font-weight: 700;
+  border: 1px solid var(--amarillo-vibrante);
+  background: #fff8e7;
+  color: var(--azul-profundo);
+  cursor: pointer;
+  width: 95%;
+  margin: 5px auto;
+  font-size: 0.7rem;
+}
+
+/* ── Toolbar del panel de resultados ────────────────────────────────────────── */
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.change-regional-tipo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 20px;
+  border-radius: 60px;
+  margin-right: auto;
+  background: #eef3f8;
+  flex-wrap: wrap;
+}
+
+.change-regional-tipo select,
+.change-regional-tipo button {
+  padding: 6px 12px;
+  border-radius: 32px;
+  border: 1px solid #ccc;
+  font-weight: 500;
+}
+
+.change-regional-tipo button {
+  background: var(--azul-profundo);
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+/* ── Botones de exportación ─────────────────────────────────────────────────── */
+.btn-pdf,
+.btn-img,
+.btn-pdf-clave,
+.btn-img-clave {
+  border: none;
+  padding: 8px 16px;
+  border-radius: 40px;
+  font-weight: 600;
+  cursor: pointer;
+  margin: 2px;
+  background: var(--azul-profundo);
+  color: white;
+}
+
+/* ── Switch de vista ─────────────────────────────────────────────────────────── */
+.modo-switch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #eef3f8;
+  padding: 5px 16px;
+  border-radius: 40px;
+  margin-left: auto;
+}
+
+.modo-switch span { font-size: 0.75rem; font-weight: 600; }
+
+.toggle-btn {
+  background: var(--azul-profundo);
+  color: white;
+  border: none;
+  padding: 6px 16px;
+  border-radius: 32px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: opacity 0.2s, transform 0.2s;
+  font-size: 0.75rem;
+}
+
+.toggle-btn:hover { opacity: 0.85; transform: scale(0.96); }
+
+/* ── Filtros de aseguradoras ─────────────────────────────────────────────────── */
+.filtro-aseguradoras,
+.compania-selector,
+.productos-check-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 12px 20px;
+  background: #f0f4fa;
+  border-radius: 48px;
+  margin-bottom: 20px;
+  border: 1px solid var(--borde-claro);
+  align-items: center;
+}
+
+.filtro-aseguradoras span,
+.compania-selector span,
+.productos-check-list span {
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--azul-profundo);
+}
+
+.filtro-aseguradoras label,
+.productos-check-list label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: white;
+  padding: 4px 12px;
+  border-radius: 32px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  border: 1px solid #ccc;
+}
+
+.filtro-aseguradoras input,
+.productos-check-list input {
+  margin: 0;
+  transform: scale(1.1);
+  accent-color: var(--amarillo-vibrante);
+}
+
+.btn-toggle-all,
+.btn-productos-all {
+  background: var(--azul-profundo);
+  color: white;
+  border: none;
+  border-radius: 32px;
+  padding: 4px 14px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  margin-left: 8px;
+}
+
+.compania-selector select {
+  padding: 6px 12px;
+  border-radius: 32px;
+  border: 1px solid #ccc;
+  font-weight: 500;
+}
+
+/* ── Validez ─────────────────────────────────────────────────────────────────── */
+.validez {
+  border-radius: 20px;
+  padding: 10px 20px;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-top: 20px;
+  background: #eef3fa;
+}
+
+/* ── Footer ─────────────────────────────────────────────────────────────────── */
+.footer {
+  text-align: center;
+  padding: 24px 20px 12px;
+  font-size: 0.8rem;
+  border-top: 1px solid var(--borde-claro);
+  margin-top: 20px;
+  border-radius: 0 0 var(--radio-card) var(--radio-card);
+  background: var(--blanco-puro);
+}
+
+/* ── Utility bar (fullscreen + dark) ────────────────────────────────────────── */
+.utility-bar {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1100;
+  display: flex;
+  gap: 8px;
+}
+
+.utility-bar button {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+/* ── Botón flotante de inicio ────────────────────────────────────────────────── */
+.floating-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  border: none;
+  border-radius: 30px;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  background: var(--azul-profundo);
+  color: white;
+}
+
+/* ── Error de tabla ──────────────────────────────────────────────────────────── */
+.error-tabla {
+  padding: 20px;
+  text-align: center;
+  font-weight: 600;
+  color: #c0392b;
+}

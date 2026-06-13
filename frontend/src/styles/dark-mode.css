@@ -1,0 +1,85 @@
+/* ── Dark mode overrides ─────────────────────────────────────────────────────── */
+
+body.dark-mode { background: #071a3a; }
+
+body.dark-mode .card,
+body.dark-mode .footer {
+  background: #0A255C;
+  border-color: #2b4270;
+  color: #eef2ff;
+}
+
+body.dark-mode .brand h1,
+body.dark-mode .brand h2,
+body.dark-mode .resumen-value { color: var(--amarillo-vibrante); }
+
+body.dark-mode .resumen-cliente { background: #0f2f6e; }
+
+body.dark-mode .fecha { background: #0f2f6e; color: #ffecb3; }
+
+body.dark-mode .tabla-wrapper table,
+body.dark-mode .tabla-wrapper { border-color: #2b4270; }
+
+body.dark-mode .tabla-wrapper th { background: #001b4a; color: var(--amarillo-vibrante); }
+body.dark-mode .tabla-wrapper td { border-color: #2b4270; }
+
+body.dark-mode .tabla-wrapper tr:hover td { background: rgba(253, 200, 0, 0.08); }
+
+body.dark-mode .section-title { background: #001b4a; color: var(--amarillo-vibrante); }
+
+body.dark-mode .check-yes { color: #a3e4b7; }
+
+body.dark-mode .btn-cotizar,
+body.dark-mode .btn-excel,
+body.dark-mode .btn-pdf,
+body.dark-mode .btn-img,
+body.dark-mode .btn-pdf-clave,
+body.dark-mode .btn-img-clave,
+body.dark-mode .toggle-btn,
+body.dark-mode .btn-toggle-all,
+body.dark-mode .btn-productos-all {
+  background: var(--amarillo-vibrante);
+  color: var(--azul-profundo);
+  font-weight: bold;
+}
+
+body.dark-mode .producto-select {
+  background: #0f2f6e;
+  border-color: var(--amarillo-vibrante);
+  color: var(--amarillo-vibrante);
+}
+
+body.dark-mode .filtro-aseguradoras,
+body.dark-mode .compania-selector,
+body.dark-mode .productos-check-list {
+  background: #0f2f6e;
+  border-color: var(--amarillo-vibrante);
+}
+
+body.dark-mode .filtro-aseguradoras label,
+body.dark-mode .productos-check-list label {
+  background: #0f2f6e;
+  border-color: var(--amarillo-vibrante);
+  color: var(--amarillo-vibrante);
+}
+
+body.dark-mode .modo-switch { background: #0f2f6e; }
+
+body.dark-mode .validez { background: #0f2f6e; }
+
+body.dark-mode .change-regional-tipo {
+  color: #000;
+}
+
+body.dark-mode .change-regional-tipo select {
+  color: #000;
+  background: #fff;
+  border: 1px solid #ccc;
+}
+
+body.dark-mode .change-regional-tipo button {
+  background: var(--amarillo-vibrante);
+  color: var(--azul-profundo);
+}
+
+body.dark-mode .filtro-aseguradoras span { color: #5b8def; }

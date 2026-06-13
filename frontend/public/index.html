@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Digital Brokers | Cotizador Automotor</title>
+
+  <!-- CDN libs (se cargan antes del módulo JS) -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <link rel="stylesheet" href="/src/styles/main.css">
+</head>
+<body>
+
+  <!-- ── Barra de utilidades (pantalla completa / modo oscuro) ── -->
+  <div class="utility-bar">
+    <button id="fullscreenBtn" title="Pantalla completa">⛶</button>
+    <button id="darkModeBtn" title="Modo oscuro">🌙</button>
+  </div>
+
+  <div class="container">
+
+    <!-- ── Panel: Formulario de cotización ── -->
+    <div class="card" id="formCard">
+      <div class="header">
+        <div class="brand">
+          <h1>Digital Brokers SRL</h1>
+          <p>Corredores y asesores de seguros</p>
+        </div>
+        <div class="fecha" id="fechaDisplay"></div>
+      </div>
+
+      <div class="form-grid">
+        <div class="input-group">
+          <label>Cliente</label>
+          <input type="text" id="clienteNombre" value="Juan Perez">
+        </div>
+        <div class="input-group">
+          <label>Regional</label>
+          <select id="regionalSelect"></select>
+        </div>
+        <div class="input-group">
+          <label>Oficial</label>
+          <input type="text" id="oficialNombre" value="Rodrigo Nuñez">
+        </div>
+        <div class="input-group">
+          <label>Tipo de vehículo</label>
+          <select id="tipoVehiculo">
+            <option value="automovil">Automóvil</option>
+            <option value="motocicleta">Motocicleta</option>
+            <option value="camion">Camión</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label>Marca</label>
+          <input type="text" id="marca" value="Honda">
+        </div>
+        <div class="input-group">
+          <label>Modelo</label>
+          <input type="text" id="modelo" value="Civic">
+        </div>
+        <div class="input-group">
+          <label>Año</label>
+          <input type="number" id="anio" value="2022">
+        </div>
+        <div class="input-group">
+          <label>Valor comercial (Bs)</label>
+          <input type="number" id="valorComercial" value="120000">
+        </div>
+      </div>
+
+      <div class="flex-btns">
+        <button class="btn-cotizar" id="cotizarBtn">🔍 Generar comparativo</button>
+        <button class="btn-excel" id="cargarExcelBtn">📂 Cargar Excel (actualizar datos)</button>
+      </div>
+      <p style="font-size:0.7rem;margin-top:12px;">
+        ✔️ Datos de demostración incluidos. Al cargar un Excel se actualizan todas las regionales y productos.
+      </p>
+    </div>
+
+    <!-- ── Panel: Resultados ── -->
+    <div id="resultPanel" class="hidden">
+      <div class="card" id="captureTarget">
+
+        <div class="result-header">
+          <div class="brand">
+            <h2>Digital Brokers SRL</h2>
+            <p>Corredores y Asesores de Seguros</p>
+          </div>
+        </div>
+
+        <!-- Toolbar interactivo (se oculta en exportación) -->
+        <div class="toolbar" id="interactiveToolbar">
+          <div class="change-regional-tipo">
+            <span>📍 Regional:</span>
+            <select id="cambioRegionalSelect"></select>
+            <span>🔄 Tipo:</span>
+            <select id="cambioTipoVehiculo">
+              <option value="automovil">Automóvil</option>
+              <option value="motocicleta">Motocicleta</option>
+              <option value="camion">Camión</option>
+            </select>
+            <button id="refrescarCotizacionBtn">Actualizar</button>
+          </div>
+
+          <div class="modo-switch">
+            <span>📊 Vista:</span>
+            <button id="toggleModoBtn" class="toggle-btn">Comparar Productos</button>
+          </div>
+
+          <div>
+            <button class="btn-pdf" id="exportPdfBtn">📄 PDF completo</button>
+            <button class="btn-img" id="exportImgBtn">🖼️ Imagen completa</button>
+            <button class="btn-pdf-clave" id="exportPdfClaveBtn">📄 PDF (solo datos clave)</button>
+            <button class="btn-img-clave" id="exportImgClaveBtn">🖼️ Imagen (solo datos clave)</button>
+          </div>
+        </div>
+
+        <!-- Resumen del cliente -->
+        <div id="resumenCliente" class="resumen-cliente"></div>
+
+        <!-- Filtros dinámicos (aseguradoras / productos) -->
+        <div id="filtroDinamico"></div>
+
+        <!-- Tabla comparativa -->
+        <div class="tabla-wrapper" id="tablaComparativa"></div>
+
+        <div class="validez" id="validezMensaje">
+          📅 Cotización válida por 15 días a partir de la fecha de emisión.
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /.container -->
+
+  <div class="footer">
+    <strong>Digital Brokers SRL</strong> – Cotizador dinámico Automotor |
+    creado por: Rodrigo Nuñez - Contacto: 78899512
+  </div>
+
+  <button id="floatingHomeBtn" class="floating-btn" style="display:none">
+    <span>🏠</span><span>Volver al inicio</span>
+  </button>
+
+  <!-- Módulo principal de la aplicación -->
+  <script type="module">
+    import { init } from '/src/pages/quoter.js';
+    init();
+  </script>
+
+</body>
+</html>
