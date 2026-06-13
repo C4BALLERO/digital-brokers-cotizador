@@ -2,47 +2,67 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Digital Brokers | Cotizador Automotor</title>
 
-  <!-- CDN libs (se cargan antes del módulo JS) -->
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <!-- PDF / imagen export -->
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
+  <link rel="stylesheet" href="/src/styles/variables.css">
   <link rel="stylesheet" href="/src/styles/main.css">
+  <link rel="stylesheet" href="/src/styles/dark-mode.css">
+  <link rel="stylesheet" href="/src/styles/export.css">
 </head>
 <body>
 
-  <!-- ── Barra de utilidades (pantalla completa / modo oscuro) ── -->
+  <!-- ── Barra de utilidades ── -->
   <div class="utility-bar">
-    <button id="fullscreenBtn" title="Pantalla completa">⛶</button>
-    <button id="darkModeBtn" title="Modo oscuro">🌙</button>
+    <button id="fullscreenBtn" title="Pantalla completa">
+      <i data-lucide="maximize-2" width="16" height="16"></i>
+    </button>
+    <button id="darkModeBtn" title="Modo oscuro">
+      <i data-lucide="moon" width="16" height="16"></i>
+    </button>
   </div>
 
   <div class="container">
 
-    <!-- ── Panel: Formulario de cotización ── -->
+    <!-- ══════════════════════════════════════════════════════════
+         PANEL: Formulario de cotización
+    ══════════════════════════════════════════════════════════ -->
     <div class="card" id="formCard">
       <div class="header">
-        <div class="brand">
-          <h1>Digital Brokers SRL</h1>
-          <p>Corredores y asesores de seguros</p>
+        <div class="brand-logo">
+          <div class="brand-icon">
+            <i data-lucide="shield-check" width="24" height="24"></i>
+          </div>
+          <div class="brand">
+            <h1>Digital Brokers SRL</h1>
+            <p>Corredores y asesores de seguros</p>
+          </div>
         </div>
-        <div class="fecha" id="fechaDisplay"></div>
+        <div class="fecha" id="fechaDisplay">
+          <i data-lucide="calendar" width="14" height="14"></i>
+          <span></span>
+        </div>
       </div>
 
       <div class="form-grid">
         <div class="input-group">
           <label>Cliente</label>
-          <input type="text" id="clienteNombre" value="Juan Perez">
+          <input type="text" id="clienteNombre" value="Juan Perez" placeholder="Nombre del cliente">
         </div>
         <div class="input-group">
           <label>Regional</label>
           <select id="regionalSelect"></select>
         </div>
         <div class="input-group">
-          <label>Oficial</label>
-          <input type="text" id="oficialNombre" value="Rodrigo Nuñez">
+          <label>Oficial de cuenta</label>
+          <input type="text" id="oficialNombre" value="Rodrigo Nuñez" placeholder="Nombre del oficial">
         </div>
         <div class="input-group">
           <label>Tipo de vehículo</label>
@@ -54,99 +74,164 @@
         </div>
         <div class="input-group">
           <label>Marca</label>
-          <input type="text" id="marca" value="Honda">
+          <input type="text" id="marca" value="Honda" placeholder="Ej: Toyota">
         </div>
         <div class="input-group">
           <label>Modelo</label>
-          <input type="text" id="modelo" value="Civic">
+          <input type="text" id="modelo" value="Civic" placeholder="Ej: Corolla">
         </div>
         <div class="input-group">
-          <label>Año</label>
-          <input type="number" id="anio" value="2022">
+          <label>Año de fabricación</label>
+          <input type="number" id="anio" value="2022" min="1990" max="2030">
         </div>
         <div class="input-group">
           <label>Valor comercial (Bs)</label>
-          <input type="number" id="valorComercial" value="120000">
+          <input type="number" id="valorComercial" value="120000" min="0">
         </div>
       </div>
 
       <div class="flex-btns">
-        <button class="btn-cotizar" id="cotizarBtn">🔍 Generar comparativo</button>
-        <button class="btn-excel" id="cargarExcelBtn">📂 Cargar Excel (actualizar datos)</button>
+        <button class="btn btn-primary" id="cotizarBtn">
+          <i data-lucide="search" width="16" height="16"></i>
+          Generar comparativo
+        </button>
+        <button class="btn btn-secondary" id="cargarExcelBtn">
+          <i data-lucide="upload" width="16" height="16"></i>
+          Cargar Excel
+        </button>
       </div>
-      <p style="font-size:0.7rem;margin-top:12px;">
-        ✔️ Datos de demostración incluidos. Al cargar un Excel se actualizan todas las regionales y productos.
-      </p>
+
+      <div class="info-note">
+        <i data-lucide="info" width="14" height="14"></i>
+        Datos de demostración incluidos. Al cargar un Excel se actualizan todas las regionales y productos.
+      </div>
     </div>
 
-    <!-- ── Panel: Resultados ── -->
+
+    <!-- ══════════════════════════════════════════════════════════
+         PANEL: Resultados
+    ══════════════════════════════════════════════════════════ -->
     <div id="resultPanel" class="hidden">
       <div class="card" id="captureTarget">
 
+        <!-- Encabezado del reporte -->
         <div class="result-header">
-          <div class="brand">
-            <h2>Digital Brokers SRL</h2>
-            <p>Corredores y Asesores de Seguros</p>
+          <div class="brand-logo">
+            <div class="brand-icon">
+              <i data-lucide="shield-check" width="22" height="22"></i>
+            </div>
+            <div class="brand">
+              <h2>Digital Brokers SRL</h2>
+              <p>Corredores y Asesores de Seguros</p>
+            </div>
           </div>
         </div>
 
-        <!-- Toolbar interactivo (se oculta en exportación) -->
+        <!-- Toolbar interactivo -->
         <div class="toolbar" id="interactiveToolbar">
-          <div class="change-regional-tipo">
-            <span>📍 Regional:</span>
+
+          <!-- Selector de regional y tipo -->
+          <div class="toolbar-group">
+            <span class="toolbar-label">
+              <i data-lucide="map-pin" width="12" height="12"></i>
+              Regional
+            </span>
             <select id="cambioRegionalSelect"></select>
-            <span>🔄 Tipo:</span>
+          </div>
+
+          <div class="toolbar-divider"></div>
+
+          <div class="toolbar-group">
+            <span class="toolbar-label">
+              <i data-lucide="car" width="12" height="12"></i>
+              Tipo
+            </span>
             <select id="cambioTipoVehiculo">
               <option value="automovil">Automóvil</option>
               <option value="motocicleta">Motocicleta</option>
               <option value="camion">Camión</option>
             </select>
-            <button id="refrescarCotizacionBtn">Actualizar</button>
+            <button class="btn btn-ghost btn-sm" id="refrescarCotizacionBtn">
+              <i data-lucide="refresh-cw" width="13" height="13"></i>
+              Actualizar
+            </button>
           </div>
 
-          <div class="modo-switch">
-            <span>📊 Vista:</span>
-            <button id="toggleModoBtn" class="toggle-btn">Comparar Productos</button>
+          <div class="toolbar-divider"></div>
+
+          <!-- Toggle de modo vista -->
+          <div class="toolbar-group">
+            <span class="toolbar-label">
+              <i data-lucide="layout-grid" width="12" height="12"></i>
+              Vista
+            </span>
+            <button id="toggleModoBtn" class="btn btn-ghost btn-sm">
+              <i data-lucide="columns" width="13" height="13"></i>
+              <span>Comparar Productos</span>
+            </button>
           </div>
 
-          <div>
-            <button class="btn-pdf" id="exportPdfBtn">📄 PDF completo</button>
-            <button class="btn-img" id="exportImgBtn">🖼️ Imagen completa</button>
-            <button class="btn-pdf-clave" id="exportPdfClaveBtn">📄 PDF (solo datos clave)</button>
-            <button class="btn-img-clave" id="exportImgClaveBtn">🖼️ Imagen (solo datos clave)</button>
+          <!-- Exportación -->
+          <div class="toolbar-group toolbar-spacer">
+            <button class="btn btn-ghost btn-sm" id="exportPdfBtn">
+              <i data-lucide="file-text" width="13" height="13"></i>
+              PDF completo
+            </button>
+            <button class="btn btn-ghost btn-sm" id="exportImgBtn">
+              <i data-lucide="image" width="13" height="13"></i>
+              Imagen
+            </button>
+            <button class="btn btn-primary btn-sm" id="exportPdfClaveBtn">
+              <i data-lucide="file-down" width="13" height="13"></i>
+              PDF resumen
+            </button>
+            <button class="btn btn-secondary btn-sm" id="exportImgClaveBtn">
+              <i data-lucide="image-down" width="13" height="13"></i>
+              Img resumen
+            </button>
           </div>
-        </div>
+
+        </div><!-- /.toolbar -->
 
         <!-- Resumen del cliente -->
         <div id="resumenCliente" class="resumen-cliente"></div>
 
-        <!-- Filtros dinámicos (aseguradoras / productos) -->
+        <!-- Filtros dinámicos -->
         <div id="filtroDinamico"></div>
 
         <!-- Tabla comparativa -->
         <div class="tabla-wrapper" id="tablaComparativa"></div>
 
+        <!-- Validez -->
         <div class="validez" id="validezMensaje">
-          📅 Cotización válida por 15 días a partir de la fecha de emisión.
+          <i data-lucide="calendar-check" width="15" height="15"></i>
+          Cotización válida por 15 días a partir de la fecha de emisión.
         </div>
-      </div>
-    </div>
+
+      </div><!-- /#captureTarget -->
+    </div><!-- /#resultPanel -->
 
   </div><!-- /.container -->
 
+  <!-- Footer -->
   <div class="footer">
-    <strong>Digital Brokers SRL</strong> – Cotizador dinámico Automotor |
-    creado por: Rodrigo Nuñez - Contacto: 78899512
+    <strong>Digital Brokers SRL</strong> &mdash; Cotizador Automotor &nbsp;|&nbsp;
+    Desarrollado por Rodrigo Nuñez &nbsp;&middot;&nbsp; +591 78899512
   </div>
 
+  <!-- Botón flotante volver -->
   <button id="floatingHomeBtn" class="floating-btn" style="display:none">
-    <span>🏠</span><span>Volver al inicio</span>
+    <i data-lucide="arrow-left" width="16" height="16"></i>
+    Nueva cotización
   </button>
 
-  <!-- Módulo principal de la aplicación -->
+  <!-- Módulo JS principal -->
   <script type="module">
     import { init } from '/src/pages/quoter.js';
     init();
+    // Renderizar todos los iconos Lucide (incluyendo los insertados dinámicamente por JS)
+    window.renderIcons = () => lucide.createIcons();
+    lucide.createIcons();
   </script>
 
 </body>

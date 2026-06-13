@@ -1,85 +1,186 @@
-/* ── Dark mode overrides ─────────────────────────────────────────────────────── */
+/* ── Modo oscuro ─────────────────────────────────────────────────────────────── */
 
-body.dark-mode { background: #071a3a; }
-
-body.dark-mode .card,
-body.dark-mode .footer {
-  background: #0A255C;
-  border-color: #2b4270;
-  color: #eef2ff;
+body.dark-mode {
+  --bg-page:       #0d1526;
+  --bg-card:       #111d35;
+  --bg-input:      #162040;
+  --text-primary:  #e8edf5;
+  --text-secondary:#8fa3c0;
+  --text-muted:    #546882;
+  --border-color:  #1f3057;
+  --gray-50:       #0f1d38;
+  --gray-100:      #12223f;
+  --gray-200:      #1a2e52;
+  --gray-300:      #2a4270;
 }
 
 body.dark-mode .brand h1,
-body.dark-mode .brand h2,
-body.dark-mode .resumen-value { color: var(--amarillo-vibrante); }
+body.dark-mode .brand h2 { color: var(--brand-gold); }
 
-body.dark-mode .resumen-cliente { background: #0f2f6e; }
+body.dark-mode .brand-icon { background: rgba(253,200,0,.15); }
 
-body.dark-mode .fecha { background: #0f2f6e; color: #ffecb3; }
+body.dark-mode .fecha {
+  background: var(--gray-100);
+  border-color: var(--border-color);
+  color: var(--text-secondary);
+}
 
-body.dark-mode .tabla-wrapper table,
-body.dark-mode .tabla-wrapper { border-color: #2b4270; }
+/* Botones */
+body.dark-mode .btn-primary {
+  background: var(--brand-gold);
+  color: var(--brand-navy);
+  box-shadow: 0 2px 10px rgba(253,200,0,.25);
+}
 
-body.dark-mode .tabla-wrapper th { background: #001b4a; color: var(--amarillo-vibrante); }
-body.dark-mode .tabla-wrapper td { border-color: #2b4270; }
+body.dark-mode .btn-primary:hover {
+  background: var(--brand-gold-dark);
+  box-shadow: 0 4px 16px rgba(253,200,0,.30);
+}
 
-body.dark-mode .tabla-wrapper tr:hover td { background: rgba(253, 200, 0, 0.08); }
+body.dark-mode .btn-secondary {
+  background: var(--gray-100);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
 
-body.dark-mode .section-title { background: #001b4a; color: var(--amarillo-vibrante); }
+body.dark-mode .btn-secondary:hover { background: var(--gray-200); }
 
-body.dark-mode .check-yes { color: #a3e4b7; }
+body.dark-mode .btn-ghost {
+  border-color: var(--border-color);
+  color: var(--text-secondary);
+}
 
-body.dark-mode .btn-cotizar,
-body.dark-mode .btn-excel,
-body.dark-mode .btn-pdf,
-body.dark-mode .btn-img,
-body.dark-mode .btn-pdf-clave,
-body.dark-mode .btn-img-clave,
-body.dark-mode .toggle-btn,
+body.dark-mode .btn-ghost:hover {
+  background: var(--gray-100);
+  color: var(--text-primary);
+}
+
+/* Utility bar */
+body.dark-mode .utility-bar button {
+  background: var(--bg-card);
+  border-color: var(--border-color);
+  color: var(--text-secondary);
+}
+
+body.dark-mode .utility-bar button:hover {
+  background: var(--brand-gold);
+  color: var(--brand-navy);
+  border-color: var(--brand-gold);
+}
+
+/* Tabla */
+body.dark-mode .tabla-wrapper thead th { background: #0a1e42; }
+
+body.dark-mode .tabla-wrapper tbody td {
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+body.dark-mode .tabla-wrapper tbody tr:hover td { background: rgba(253,200,0,.04); }
+
+body.dark-mode .section-title td {
+  background: #0f1d38 !important;
+  color: var(--brand-gold) !important;
+  border-left-color: var(--brand-gold) !important;
+}
+
+body.dark-mode .prima-value {
+  background: rgba(253,200,0,.12);
+  color: var(--brand-gold);
+}
+
+body.dark-mode .check-yes {
+  background: rgba(74,222,128,.12);
+  color: #4ade80;
+}
+
+/* Resumen */
+body.dark-mode .resumen-value { color: var(--brand-gold); }
+body.dark-mode .resumen-item { border-color: var(--border-color); }
+
+/* Filtros */
+body.dark-mode .filtro-aseguradoras label,
+body.dark-mode .productos-check-list label {
+  background: var(--gray-100);
+  border-color: var(--border-color);
+  color: var(--text-secondary);
+}
+
+body.dark-mode .filtro-aseguradoras label:hover,
+body.dark-mode .productos-check-list label:hover {
+  border-color: var(--brand-gold);
+  color: var(--brand-gold);
+}
+
 body.dark-mode .btn-toggle-all,
 body.dark-mode .btn-productos-all {
-  background: var(--amarillo-vibrante);
-  color: var(--azul-profundo);
-  font-weight: bold;
+  border-color: var(--brand-gold);
+  color: var(--brand-gold);
+}
+
+body.dark-mode .btn-toggle-all:hover,
+body.dark-mode .btn-productos-all:hover {
+  background: var(--brand-gold);
+  color: var(--brand-navy);
+}
+
+/* Toolbar */
+body.dark-mode .toolbar { background: var(--gray-50); }
+
+body.dark-mode .toolbar select {
+  background: var(--bg-card);
+  border-color: var(--border-color);
+  color: var(--text-primary);
 }
 
 body.dark-mode .producto-select {
-  background: #0f2f6e;
-  border-color: var(--amarillo-vibrante);
-  color: var(--amarillo-vibrante);
+  border-color: rgba(253,200,0,.4);
+  background: rgba(253,200,0,.10);
+  color: var(--brand-gold);
 }
 
-body.dark-mode .filtro-aseguradoras,
-body.dark-mode .compania-selector,
-body.dark-mode .productos-check-list {
-  background: #0f2f6e;
-  border-color: var(--amarillo-vibrante);
+body.dark-mode .producto-select option {
+  background: #0a1e42;
+  color: #fff;
 }
 
-body.dark-mode .filtro-aseguradoras label,
-body.dark-mode .productos-check-list label {
-  background: #0f2f6e;
-  border-color: var(--amarillo-vibrante);
-  color: var(--amarillo-vibrante);
+/* Inputs del formulario */
+body.dark-mode .input-group input,
+body.dark-mode .input-group select {
+  background: var(--bg-input);
+  border-color: var(--border-color);
+  color: var(--text-primary);
 }
 
-body.dark-mode .modo-switch { background: #0f2f6e; }
-
-body.dark-mode .validez { background: #0f2f6e; }
-
-body.dark-mode .change-regional-tipo {
-  color: #000;
+body.dark-mode .input-group input:focus,
+body.dark-mode .input-group select:focus {
+  border-color: var(--brand-gold);
+  box-shadow: 0 0 0 3px rgba(253,200,0,.12);
 }
 
-body.dark-mode .change-regional-tipo select {
-  color: #000;
-  background: #fff;
-  border: 1px solid #ccc;
+body.dark-mode .info-note {
+  background: rgba(253,200,0,.06);
+  border-color: rgba(253,200,0,.15);
 }
 
-body.dark-mode .change-regional-tipo button {
-  background: var(--amarillo-vibrante);
-  color: var(--azul-profundo);
+body.dark-mode .mode-badge {
+  background: rgba(253,200,0,.10);
+  color: var(--brand-gold);
+  border-color: rgba(253,200,0,.20);
 }
 
-body.dark-mode .filtro-aseguradoras span { color: #5b8def; }
+body.dark-mode .validez {
+  background: var(--gray-50);
+  border-color: var(--border-color);
+  color: var(--text-secondary);
+}
+
+body.dark-mode .floating-btn {
+  background: var(--brand-gold);
+  color: var(--brand-navy);
+  box-shadow: 0 4px 16px rgba(253,200,0,.30);
+}
+
+body.dark-mode .floating-btn:hover {
+  background: var(--brand-gold-dark);
+}

@@ -1,11 +1,43 @@
 :root {
-  --azul-profundo: #0A255C;
-  --amarillo-vibrante: #FDC800;
-  --blanco-puro: #FFFFFF;
-  --gris-suave: #f4f7fc;
-  --borde-claro: #dce5f2;
-  --radio-card: 24px;
-  --radio-btn: 48px;
-  --sombra-card: 0 8px 24px rgba(0, 0, 0, 0.08);
-  --font-size-tabla: 0.85rem;
+  /* Paleta de marca */
+  --brand-navy:        #0A255C;
+  --brand-navy-dark:   #061838;
+  --brand-navy-mid:    #122d6e;
+  --brand-gold:        #FDC800;
+  --brand-gold-dark:   #e6b400;
+
+  /* Grises UI */
+  --gray-50:  #f8fafc;
+  --gray-100: #f1f5f9;
+  --gray-200: #e2e8f0;
+  --gray-300: #cbd5e1;
+  --gray-400: #94a3b8;
+  --gray-500: #64748b;
+  --gray-600: #475569;
+  --gray-700: #334155;
+  --gray-800: #1e293b;
+  --gray-900: #0f172a;
+
+  /* Semánticos claros */
+  --bg-page:       #eef2f7;
+  --bg-card:       #ffffff;
+  --bg-input:      #ffffff;
+  --text-primary:  #0f172a;
+  --text-secondary:#475569;
+  --text-muted:    #94a3b8;
+  --border-color:  #e2e8f0;
+
+  /* Utilidades */
+  --radius-xs:  6px;
+  --radius-sm:  10px;
+  --radius-md:  16px;
+  --radius-lg:  24px;
+  --radius-xl:  32px;
+  --radius-full:9999px;
+
+  --shadow-sm:  0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+  --shadow-md:  0 4px 12px rgba(0,0,0,.08), 0 2px 4px rgba(0,0,0,.04);
+  --shadow-lg:  0 12px 32px rgba(0,0,0,.10), 0 4px 8px rgba(0,0,0,.05);
+
+  --transition: 0.2s ease;
 }

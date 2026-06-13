@@ -11,6 +11,7 @@ app.use(express.json());
 
 // Servir frontend estático
 app.use(express.static(path.join(__dirname, '../../frontend/public')));
+app.use('/src', express.static(path.join(__dirname, '../../frontend/src')));
 
 // Rutas de la API
 app.use('/api/excel', excelRoutes);

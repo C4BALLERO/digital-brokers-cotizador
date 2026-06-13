@@ -1,35 +1,19 @@
 import { formatDateShort } from '../utils/formatters.js';
 
-/**
- * Renderiza el resumen del cliente en el elemento dado.
- * @param {HTMLElement} el
- * @param {object} state
- */
+const fields = [
+  { label: 'Cliente',          key: 'cliente' },
+  { label: 'Regional',         key: 'regional' },
+  { label: 'Vehículo',         render: s => `${s.marca} ${s.modelo} (${s.anio})` },
+  { label: 'Valor comercial',  render: s => `${s.valor.toLocaleString('es-BO')} Bs` },
+  { label: 'Oficial de cuenta',key: 'oficial' },
+  { label: 'Fecha de emisión', render: () => formatDateShort() },
+];
+
 export function renderClientSummary(el, state) {
-  el.innerHTML = `
+  el.innerHTML = fields.map(f => `
     <div class="resumen-item">
-      <span class="resumen-label">Cliente</span>
-      <span class="resumen-value">${state.cliente}</span>
+      <span class="resumen-label">${f.label}</span>
+      <span class="resumen-value">${f.render ? f.render(state) : state[f.key]}</span>
     </div>
-    <div class="resumen-item">
-      <span class="resumen-label">Regional</span>
-      <span class="resumen-value">${state.regional}</span>
-    </div>
-    <div class="resumen-item">
-      <span class="resumen-label">Vehículo</span>
-      <span class="resumen-value">${state.marca} ${state.modelo} (${state.anio})</span>
-    </div>
-    <div class="resumen-item">
-      <span class="resumen-label">Valor comercial</span>
-      <span class="resumen-value">${state.valor.toLocaleString('es-BO')} Bs</span>
-    </div>
-    <div class="resumen-item">
-      <span class="resumen-label">Oficial</span>
-      <span class="resumen-value">${state.oficial}</span>
-    </div>
-    <div class="resumen-item">
-      <span class="resumen-label">Fecha</span>
-      <span class="resumen-value">${formatDateShort()}</span>
-    </div>
-  `;
+  `).join('');
 }

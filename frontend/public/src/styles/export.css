@@ -1,0 +1,126 @@
+/* ── Estilos para el modo de exportación (PDF / imagen) ──────────────────────── */
+
+.export-print-mode {
+  background: #ffffff !important;
+  color: #000000 !important;
+  padding: 0 !important;
+}
+
+.export-print-mode .card {
+  padding: 20px !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+  border: none !important;
+  background: #ffffff !important;
+  width: 100% !important;
+}
+
+.export-print-mode .result-header {
+  border-bottom: 3px solid #0A255C !important;
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+}
+
+.export-print-mode .brand h2 {
+  color: #0A255C !important;
+  font-size: 28px !important;
+}
+
+.export-print-mode .resumen-cliente {
+  background: #f4f7fc !important;
+  border: 1px solid #ced8e6 !important;
+  color: #000000 !important;
+  gap: 15px 30px !important;
+  padding: 16px 20px !important;
+  border-radius: 12px !important;
+}
+
+.export-print-mode .resumen-value {
+  color: #0A255C !important;
+  font-weight: 700 !important;
+  font-size: 16px !important;
+}
+
+.export-print-mode .tabla-wrapper {
+  overflow: visible !important;
+  border: none !important;
+  margin-top: 15px !important;
+}
+
+.export-print-mode table {
+  min-width: 100% !important;
+  width: 100% !important;
+  border-collapse: collapse !important;
+  table-layout: fixed !important;
+  border: 1px solid #0A255C !important;
+  font-size: 15px !important;
+}
+
+.export-print-mode table th:first-child,
+.export-print-mode table td:first-child {
+  width: 28% !important;
+  text-align: left !important;
+  padding-left: 10px !important;
+  font-weight: 600 !important;
+}
+
+.export-print-mode th {
+  background: #0A255C !important;
+  color: #ffffff !important;
+  font-size: 16px !important;
+  padding: 10px 6px !important;
+  text-transform: uppercase;
+  border: 1px solid #0A255C !important;
+}
+
+.export-print-mode td {
+  border: 1px solid #b8c6d9 !important;
+  padding: 8px 6px !important;
+  font-size: 15px !important;
+  color: #000000 !important;
+  word-wrap: break-word !important;
+}
+
+.export-print-mode .section-title {
+  background: #eef3ff !important;
+  color: #0A255C !important;
+  font-weight: 700 !important;
+  font-size: 15px !important;
+  padding: 8px 10px !important;
+  text-transform: uppercase;
+  border-left: 4px solid #0A255C !important;
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+.export-print-mode .check-yes {
+  color: #1e7e34 !important;
+  font-weight: bold !important;
+  font-size: 15px !important;
+}
+
+.export-print-mode .prima-value {
+  background: #eef3ff !important;
+  border: 1px solid #0A255C !important;
+  color: #0A255C !important;
+  font-weight: bold !important;
+  padding: 2px 8px !important;
+  border-radius: 6px !important;
+  font-size: 15px !important;
+}
+
+.export-print-mode .validez {
+  background: #f4f7fc !important;
+  border: 1px solid #ced8e6 !important;
+  color: #333333 !important;
+  font-weight: bold !important;
+  padding: 12px !important;
+  border-radius: 12px !important;
+  margin-top: 15px !important;
+  font-size: 15px !important;
+}
+
+.export-print-mode tr {
+  page-break-inside: avoid !important;
+  break-inside: avoid !important;
+}

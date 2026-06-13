@@ -71,10 +71,11 @@ function updateView() {
 
     document.getElementById('tablaComparativa').innerHTML = buildCompaniesTable(items, state.valor, true);
     attachProductSelectEvents();
+    if (window.renderIcons) window.renderIcons();
 
   } else {
     if (!insurers.length) {
-      document.getElementById('filtroDinamico').innerHTML = '<div class="compania-selector"><span>⚠️ No hay compañías disponibles</span></div>';
+      document.getElementById('filtroDinamico').innerHTML = '<div class="compania-selector"><span class="filtro-label">Sin compañías disponibles</span></div>';
       document.getElementById('tablaComparativa').innerHTML = '<div class="error-tabla">Sin aseguradoras</div>';
       return;
     }
@@ -91,6 +92,7 @@ function updateView() {
 
     const shown = allProducts.filter(p => selectedProducts[p.nombre] === true);
     document.getElementById('tablaComparativa').innerHTML = buildProductsTable(shown, state.valor);
+    if (window.renderIcons) window.renderIcons();
   }
 }
 
@@ -206,7 +208,7 @@ function showResults() {
   document.getElementById('floatingHomeBtn').style.display = 'flex';
   document.getElementById('cambioTipoVehiculo').value = state.tipo;
   compareMode = 'companias';
-  document.getElementById('toggleModoBtn').innerText = 'Comparar Productos';
+  document.getElementById('toggleModoBtn').querySelector('span').textContent = 'Comparar Productos';
 
   populateRegionalSelects();
   renderClientSummary(document.getElementById('resumenCliente'), state);
@@ -214,8 +216,8 @@ function showResults() {
 }
 
 export function init() {
-  // Fecha
-  document.getElementById('fechaDisplay').innerText = formatDate();
+  // Fecha (el span está dentro del div .fecha junto al icono)
+  document.getElementById('fechaDisplay').querySelector('span').textContent = formatDate();
 
   // Cargar datos (cache → demo)
   const cached = loadQuoterData();
@@ -233,7 +235,7 @@ export function init() {
   // Dark mode
   if (loadDarkMode()) {
     document.body.classList.add('dark-mode');
-    document.getElementById('darkModeBtn').innerHTML = '☀️';
+    document.getElementById('darkModeBtn').innerHTML = '<i data-lucide="sun" width="16" height="16"></i>';
   }
 
   // ── Eventos del formulario ──────────────────────────────────────────────────
@@ -293,7 +295,7 @@ export function init() {
 
   document.getElementById('toggleModoBtn').addEventListener('click', () => {
     compareMode = compareMode === 'companias' ? 'productos' : 'companias';
-    document.getElementById('toggleModoBtn').innerText =
+    document.getElementById('toggleModoBtn').querySelector('span').textContent =
       compareMode === 'companias' ? 'Comparar Productos' : 'Comparar Compañías';
     updateView();
   });
@@ -325,12 +327,22 @@ export function init() {
 
   document.getElementById('darkModeBtn').addEventListener('click', () => {
     const active = document.body.classList.toggle('dark-mode');
-    document.getElementById('darkModeBtn').innerHTML = active ? '☀️' : '🌙';
+    document.getElementById('darkModeBtn').innerHTML = active
+      ? '<i data-lucide="sun" width="16" height="16"></i>'
+      : '<i data-lucide="moon" width="16" height="16"></i>';
+    if (window.renderIcons) window.renderIcons();
     saveDarkMode(active);
   });
 
-  document.getElementById('fullscreenBtn').addEventListener('click', () => {
-    if (!document.fullscreenElement) document.documentElement.requestFullscreen();
-    else document.exitFullscreen();
+  const fsBtn = document.getElementById('fullscreenBtn');
+  fsBtn.addEventListener('click', () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen();
+      fsBtn.innerHTML = '<i data-lucide="minimize-2" width="16" height="16"></i>';
+    } else {
+      document.exitFullscreen();
+      fsBtn.innerHTML = '<i data-lucide="maximize-2" width="16" height="16"></i>';
+    }
+    if (window.renderIcons) window.renderIcons();
   });
 }

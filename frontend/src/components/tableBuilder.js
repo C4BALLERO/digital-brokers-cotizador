@@ -5,7 +5,10 @@ import { calcPrimaContado, calcPrimaCredito, formatBs } from '../utils/formatter
 // ─── Helpers ────────────────────────────────────────────────────────────────
 
 function checkmark(val) {
-  return val === '✔️' || val === '✔' ? "<span class='check-yes'>✔️</span>" : val;
+  if (val === '✔️' || val === '✔') {
+    return `<span class="check-yes"><i data-lucide="check" width="12" height="12"></i></span>`;
+  }
+  return val;
 }
 
 function primaCell(value) {
@@ -57,7 +60,7 @@ function buildFinancialRows(columns, getValue, colCount) {
 
 function buildCoverageRows(columns, getValue, extras, colCount) {
   return SECTION_KEYS.map(section => {
-    const header = `<tr class="section-title"><td colspan="${colCount}">${section}</td></tr>`;
+    const header = `<tr class="section-title"><td colspan="${colCount}" style="text-align:left">${section}</td></tr>`;
 
     const predefined = COVERAGE_ORDER[section].map(covName => {
       const cells = columns.map(col => {
@@ -134,7 +137,7 @@ export function buildCompaniesTable(items, commercialValue, includeSelects = tru
   }).join('');
 
   const covRows = SECTION_KEYS.map(section => {
-    const header = `<tr class="section-title"><td colspan="${colCount}">${section}</td></tr>`;
+    const header = `<tr class="section-title"><td colspan="${colCount}" style="text-align:left">${section}</td></tr>`;
     const predefined = COVERAGE_ORDER[section].map(covName => {
       const cells = items.map(item => {
         let val = '—';
@@ -196,7 +199,7 @@ export function buildProductsTable(products, commercialValue) {
   }).join('');
 
   const covRows = SECTION_KEYS.map(section => {
-    const header = `<tr class="section-title"><td colspan="${colCount}">${section}</td></tr>`;
+    const header = `<tr class="section-title"><td colspan="${colCount}" style="text-align:left">${section}</td></tr>`;
     const predefined = COVERAGE_ORDER[section].map(covName => {
       const cells = products.map(prod => {
         let val = '—';
